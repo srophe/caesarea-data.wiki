@@ -4,7 +4,28 @@
 
 [Standards and Controlled Vocabularies](#standards-and-controlled-vocabularies)
 
+[TEI Header](#tei-header)
+
+[`<fileDesc>`](#filedesc)
+
+[`<titleStmt>`](#titlestmt)
+
+[`<editionStmt>`](#editionstmt)
+
+[`<publicationStmt>`](#publicationstmt)
+
+[`<sourceDesc>`](#sourcedesc)
+
+[`<encodingDesc>`](#encodingdesc)
+
+[`<editorialDecl>`](#editorialdecl)
+
+[`<classDecl>`](#classdesc)
+
+[`<revisionDesc>`](#revisiondesc)
+
 [Components of the XML Description of the Testimonium](#components-of-the-xml-escription-of-the-testimonium)
+
 # Overview
 
 This module is based on the Srophé Corpus App
@@ -27,6 +48,88 @@ Dates will use [ISO 8601 standard](https://www.iso.org/iso-8601-date-and-time-fo
 
 Languages will use ISO 639-1, 639-2, and 639-3 following best practices of the [TEI guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/index.html).
 
+# The TEI Header
+
+The `<teiHeader>` is a mandatory element of every TEI file, and it encodes important information about the process which created this file.  Every `<teiHeader>` element contains a namespace declaration, a `<fileDesc>` element (information about the creation of a file), an `<encodingDesc>` element (editorial rules), a `<profileDesc>` element (non-bibliographic aspects of a text), and a `<revisionDesc>`  element (history of revisions).
+
+## `<fileDesc>`
+Each `<fileDesc>` element contains (in order) a `<titleStmt>`, an `<editionStmt>`, a `<publicationStmt>`, and a `<sourceDesc>`.
+
+### `<titleStmt>`
+The purpose of the title statement `<titleStmt>` is not only to provide the title of the testimonium, but also to identify parties responsible for the creation of a file.  The `<titleStmt>` must contain a `<title>` element which contains the title of the testimonium, with an `@xml:lang` attribute specifying the language of the title. The title for each individual testimonium record also has a `@level` with value "a" to distinguish it from the title of the entire project (i.e. _Textual Evidence for Caesarea Maritima_). The "a" value stands for analytic, which means that the title is part of a larger publication. Every testimonium entry should consist of the author of the text from which the testimonium is excerpted (using the <abbr title="Virtual International Authority File-Library of Congress">VIAF-LOC</abbr> headword), the title of that text, and a citation, using a canonical reference system, of the excerpted portion of the text from which the testimonium derives. The title of the work from which the testimonium is excerpted should itself be tagged with a `<title>` element of `@level="m"` to indicate that it is a monograph-level title. Thus, the `<title>` for Flavius Josephus' _Antiquities of the Jews_ book 14, section 76 would be:
+
+```
+<title level="a" xml:lang="en">Flavius Josephus, <title level="m">Antiquities of the Jews</title> 14.76</title>
+```
+Note that the author is separated from the work title by a comma, and the work title from the cited range by a single space. 
+
+Every testimonium record should also have a title specifying that it is part of _Textual Evidence for Caesarea Maritima_, which should look as follows:
+
+```
+<title level="m" xml:lang="en">Textual Evidence for Caesarea Maritima</title>
+```
+
+The "m" value indicates that this level is monographic (at the level of the entire project).
+
+The TEI guidelines recommend that the `<titleStmt>` element also indicate who is responsible for this TEI file.  Since `<author>` is typically used for the author of a print or manuscript text which was then encoded in TEI, we avoid the use of the `<author>` element.  Instead, we identify Vanderbilt University as the sponsoring institution, as follows:
+
+```
+<sponsor>Vanderbilt University</sponsor>
+```
+
+Next, the principal investigator for the project, in this case, Joseph L. Rife, is identified with the `<principal>` element:
+
+```
+<principal>Joseph L. Rife</principal>
+```
+The general editors for this domain of Caesarea-Maritima.org are then listed in successive `<editor>` elements, each with a `@role` attribute with value "general" and a `@ref` attribute which points to the `@xml:id` of the editor within the "editors.xml" document. The name of the general editors are contained within the `<editor>` element with `@role="general"`. Other editors are listed with `@role` attributes further delineating their precise roles. 
+
+The following values can be used for the `@role` attribute: 
+1) "creator": the main author responsible for the document; 
+2) "technical": the person responsible for the creation of the XML encoding; 
+3) "content-author": the person responsible for the content encoded in this document by another person;
+4) "contributor": a person who contributed some data but is not the main person responsible for the document.
+
+There may be duplicates between general editors and editors labeled with the four roles above. So the editors for the place record for "Flavius Josephus, _Antiquities of the Jews_ 18.55-18.59" (https://caesarea-maritima.org/testimonia/10) would look as follows:
+
+```
+<editor role="general" ref="https://caesarea-maritima.org/documentation/editors.xml#jrife">Joseph L. Rife</editor>
+<editor role="general" ref="https://caesarea-maritima.org/documentation/editors.xml#plieberman">Phillip I. Lieberman</editor>
+<editor role="technical" ref="https://caesarea-maritima.org/documentation/editors.xml#dmichelson">David A. Michelson</editor>
+<editor role="technical" ref="https://caesarea-maritima.org/documentation/editors.xml#wpotter">William L. Potter</editor>
+<editor role="creator" ref="https://caesarea-maritima.org/documentation/editors.xml#jrife">Joseph L. Rife</editor>
+<editor role="creator" ref="https://caesarea-maritima.org/documentation/editors.xml#bgardner">Bianca Gardner</editor>
+```
+
+Both the editors and other parties who are responsible for the creation of this TEI testimonium record are then identified individually in `<respStmt>` elements (`<resp>` stands for "responsibility"). The schema requires the record have at least one `<respStmt>` which would describe the contribution of the `<editor role="creator">`. Most records will have multiple `<respStmt>` elements, especially in cases where there were contributions made by persons who do not fall into the available `@role` values. The `<respStmt>` element contains the description of the responsibility wrapped in a `<resp>` element followed by the name of the responsible party contained in a `<name>` element.  The `<name>` element should take a `@ref` attribute which points to the `@xml:id` of the editor within the "editors.xml" document.  Additional participants in the creation of the file, for example by entering Greek or Latin text, can be given additional `<respStmt>` entries. It is our convention to order these `<respStmt>` elements so that, as can be seen in the example below, the latest phase of the project appears first and proceeds consecutively to the earliest phase of the project (e.g. "TEI encoding by" is the latest stage, therefore first `<respStmt>` while "Testimonia identified by" is the earliest stage, therefore last `<respStmt>`). In this case, the full `<titleStmt>` of the TEI file containing "Flavius Josephus, _Antiquities of the Jews_ 18.55-18.59" might look as follows:
+
+```
+<titleStmt>
+    <title xml:lang="en" level="a">Flavius Josephus, <title level="m">Antiquities of the Jews</title> 18.55-18.59</title>
+    <title level="m" xml:lang="en">Textual Evidence for Caesarea-Maritima</title>
+    <sponsor>Vanderbilt University</sponsor>
+    <principal>Joseph L. Rife</principal>
+    <editor role="general" ref="https://caesarea-maritima.org/documentation/editors.xml#jrife">Joseph L. Rife</editor>
+    <editor role="general" ref="https://caesarea-maritima.org/documentation/editors.xml#plieberman">Phillip I. Lieberman</editor>
+    <editor role="technical" ref="https://caesarea-maritima.org/documentation/editors.xml#dmichelson">David A. Michelson</editor>
+    <editor role="technical" ref="https://caesarea-maritima.org/documentation/editors.xml#wpotter">William L. Potter</editor>
+    <editor role="creator" ref="https://caesarea-maritima.org/documentation/editors.xml#jrife">Joseph L. Rife</editor>
+    <editor role="creator" ref="https://caesarea-maritima.org/documentation/editors.xml#bgardner">Bianca Gardner</editor>
+    <respStmt>
+        <resp>TEI encoding by</resp>
+        <name ref="https://caesarea-maritima.org/documentation/editors.xml#wpotter">William L. Potter</name>
+    </respStmt>
+    <respStmt>
+    <resp>Electronic text added by</resp>
+        <name ref="https://caesarea-maritima.org/documentation/editors.xml#bgardner">Bianca
+        Gardner</name>
+    </respStmt>
+    <respStmt>
+        <resp>Testimonia identified by</resp>
+        <name ref="https://caesarea-maritima.org/documentation/editors.xml#jrife">Joseph L. Rife</name>
+    </respStmt>
+</titleStmt>
+```
 # Components of the XML Description of the Testimonium
 
 The following section overviews the types of information used in the XML file to describe the ancient testimonium. Most of these components will reside in the TEI:body, however, as noted above some aspects which describe the conceptual text that is the testimonium will appear in the TEI:profileDesc in the header. No such distinction between elements of the TEI:body and those of the TEI:profileDesc has been made in the following list.
