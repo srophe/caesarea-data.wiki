@@ -22,7 +22,7 @@
 
 [`<editorialDecl>`](#editorialdecl)
 
-[`<classDecl>`](#classdesc)
+[`<classDecl>`](#classdecl)
 
 [`<revisionDesc>`](#revisiondesc)
 
