@@ -203,6 +203,64 @@ The `<sourceDesc>` element is also a mandatory component of the `<fileDesc>` ele
 </sourceDesc>
 ```
 
+## `<encodingDesc>`
+The `<encodingDesc>` element of the `<teiHeader>` is used for indicating aspects of the process of encoding the text.  Although our testimonia data are "born digital," they nevertheless have certain editorial decisions regarding how they have used data derived from print resources, and the use of web and other standards. Those sorts of details are encoded here.
+
+### `<editorialDecl>`
+The first element within an `<encodingDesc>` is the `<editorialDecl>`, which indicates editorial decisions regarding how the source documents were handled as well as the use of web and other standards implemented in the encoding of the data.  An `<editorialDecl>` cannot directly contain prose, so a prose description of each editorial decision should be wrapped in a `<p>` element. For example:
+
+```
+ <editorialDecl>
+    <p>Authors of testimonia are identified with URIs from The Virtual International Authority File, see <ref target="http://viaf.org/">http://viaf.org/</ref>. When multiple VIAF URIs exist, preference has been given to VIAF record linked to the Library of Congress authority file.</p>
+    <p>Geographic locations are identified with URIs from Pleiades: A Gazetteer of Past Places, see <ref target="https://pleiades.stoa.org/docs">https://pleiades.stoa.org/docs</ref>.</p>
+    <p>When possible, textual works have been cited using URNs according to the Distributed Text Services (DTS) system, see <ref target="https://distributed-text-services.github.io/specifications/">https://distributed-text-services.github.io/specifications/</ref>). Additional identifiers have been adopted from the systems used by the Perseus Digital Library (<ref target="http://www.perseus.tufts.edu/hopper/">http://www.perseus.tufts.edu/</ref>), Syriaca.org (<ref target="http://syriaca.org">http://syriaca.org</ref>), and other relevant authority systems such as WorldCat Identities or OCLC numbers (<ref target="https://www.worldcat.org/">https://www.worldcat.org/</ref>).</p>
+    <p>Bibliographic items are identified by a caesarea-maritima.org URI, which is linked, when possible to OCLC numbers and other identifiers.</p>
+    <p>Dates have been encoded following the ISO 8601 standard, <ref target="https://www.iso.org/iso-8601-date-and-time-format.html">https://www.iso.org/iso-8601-date-and-time-format.html</ref>, and the best practices established by for the Srophé App, see <ref target="http://srophe.app">http://srophe.app</ref>.</p>
+    <p>Languages have been encoded using ISO 639-1, 639-2, and 639-3 codes, following best practices of the TEI guidelines.</p>
+</editorialDecl>
+```
+
+### `<classDecl>`
+The class declaration contains one or more taxonomies defining any classificatory codes used elsewhere in the text. For testimonia records, named historical periods are classified according to the Caesarea-Maritima.org Chronology, which has been adapted from the [The New Encyclopedia of Archaeological Excavations in the Holy Land](https://caesarea-maritima.org/bibl/HG492LV3) for use in Caesarea-Maritima.org publications. This taxonomy is declared in the `<classDecl>` as a `<taxonomy>` element with `@xml:id="CM-NEAEH"`. Then follows a description of the taxonomy in a `<desc>` element, as follows:
+
+```
+<taxonomy xml:id="CM-NEAEH">
+    <desc><title>Caesarea-Maritima.org Chronology</title>: This chronology is adapted from the chronology used in <bibl>
+        <title level="m">The New Encyclopedia of Archaeological Excavations in the Holy Land</title>
+        <ptr target="https://caesarea-maritima.org/bibl/HG492LV3"/>
+        <editor>
+            <forename>Ephraim</forename>
+            <surname>Stern</surname>
+        </editor>
+        <editor>
+            <forename>Ayelet</forename>
+            <surname>Levinzon-Gilbo'a</surname>
+        </editor>
+        <editor>
+            <forename>J.</forename>
+            <surname>Aviram</surname>
+        </editor>
+    </bibl>. This taxonomy is used in the <gi>catRef</gi> encoding to classify the testimonia according to the time period(s) of the events described, rather than the date of composition of the testimonium. For example, Josephus may describe events occurring well before the period of his writing.
+    </desc>
+...
+</taxonomy>
+```
+
+Following the description of the taxonomy, a series of `<category>` elements defines the allowed values associated with the taxonomy. Each `<category>` element has an `@xml:id` attribute which can be referenced by other elements and attributes. `<category>` elements also contain a `<catDesc>` element which may contain text describing in human-readable terms what a given `<category>` element identifies, i.e. what is signified by the `@xml:id` attribute of the `<category>` element. For example:
+
+```
+...
+<category xml:id="babylonianAndPersian">
+    <catDesc>Babylonian and Persian Periods, 585-331 BCE</catDesc>
+</category>
+<category xml:id="earlyHellenistic">
+    <catDesc>Early Hellenistic Period, 331-166 BCE</catDesc>
+</category>
+<category xml:id="hellenistic">
+    <catDesc>Hellenistic Period, 331-36 BCE</catDesc>
+</category>
+```
+
 # Components of the XML Description of the Testimonium
 
 The following section overviews the types of information used in the XML file to describe the ancient testimonium. Most of these components will reside in the TEI:body, however, as noted above some aspects which describe the conceptual text that is the testimonium will appear in the TEI:profileDesc in the header. No such distinction between elements of the TEI:body and those of the TEI:profileDesc has been made in the following list.
