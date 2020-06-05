@@ -26,6 +26,12 @@
 
 [`<profileDesc`](#profileDesc)
 
+[`<creation>`](#creation)
+
+[`<langUsage>`](#langusage)
+
+[`<textClass>`](#textclass)
+
 [`<revisionDesc>`](#revisiondesc)
 
 [Planned Revisions using `<change type="planned">` (optional)](#planned-revisions-using-change-typeplanned-optional)
@@ -265,6 +271,89 @@ Following the description of the taxonomy, a series of `<category>` elements def
 </category>
 ```
 ## `<profileDesc>`
+
+The `<profileDesc>` provides a detailed description of non-bibliographic aspects of a text. In the case of testimonia records, as noted above, the `<profileDesc>` is the only element within the `<teiHeader>` that describes the intellectual concept that is the testimonium rather than describing the XML file which represents the testimonium. To that end, the `<profileDesc>` contains elements which describe the origin of the work from which the testimonium was excerpted, the language of composition, and other ways of classifying the testimonium.
+
+### `<creation>`
+
+The `<creation>` element details the situational aspects of the testimonium's creation in prose, with essential sub-elements tagged. The following entities should be included in the description of the testimonium's creation and tagged as follows. 
+
+The standardized, English title of the work from which the testimonium is excerpted, should be tagged as a `<title>` element with `@level="m"` to indicate that the work is monographic, `@type="uniform"`, to indicate that the title is in the standardized form, and a `@ref` attribute whose value is the work-level CTS-URN for the work from which the testimonium is excerpted. For example:
+
+```
+<title ref="urn:cts:greekLit:tlg0526.tlg001" type="uniform" level="m">Antiquities of the Jews</title>
+```
+Using the canonical reference system established for the work, the excerpt which is the testimonium should be cited and tagged with a `<ref>` element. This reference system should be that used by the edition quoted and cited in the TEI body as a `<bibl>` element (on which, see below). A `@target` attribute should point to the `@xml:id` attribute of the cited `<bibl>` element. In most cases, this will be the first `<bibl>` element. So, for "Flavius Josephus, _Antiquities of the Jews_ 18.55-18.59" (testimonia/10), the cited reference would be:
+
+```
+<ref target="#bib10-1">18.55-18.59</ref>
+``` 
+
+If known, the author of the work from which the testimonium is excerpted should be identified by a `<persName>` element with `@role="author"` and a `@ref` attribute pointing to the VIAF URI for that person. For example:
+
+```
+<persName ref="http://viaf.org/viaf/22143666" role="author">Flavius Josephus</persName>
+```
+If the author is unknown, simply omit the `<persName>` element and indicate in the prose that the testimonium was written by "an unknown author".
+
+The date of origin should be identified as precisely as possible. The date should be tagged as `<origDate>` with a nested `<date>` element. A human-readable date or date range should be given in the text node of the `<date>` element, e.g. "93-94 CE". The `<origDate>` element should contain at least one of the following attributes or attribute pairs, with dates specified according to the [ISO 8601 standard](https://www.iso.org/iso-8601-date-and-time-format.html): `@when`, `@notBefore` and `@notAfter`, `@from` and `@to`. Dates and date ranges should adhere to the guidelines adopted from [Syriaca.org](http://syriaca.org/documentation/dates.html). Additionally, the `<origDate>` element should use a `@period` attribute to identify the named historical period, or periods, during which the work was composed. The value of the `@period` attribute should point to the `@xml:id` values in [The New Encyclopedia of Archaeological Excavations in the Holy Land](https://caesarea-maritima.org/bibl/HG492LV3) taxonomy established in the `<classDecl>` element above. If the specified date range of a given record falls within or across multiple named historical periods, the `@period` attribute may contain multiple, white-space-separated pointers. For example:
+
+```
+<origDate period="#nabateanKingdom #earlyRoman" notBefore="0093" notAfter="0094">
+    <date>93 - 94 CE</date>
+</origDate>
+```
+
+Finally, the work's place of composition should be identified using an `<origPlace>` element with a `@ref` attribute pointing to the Pleiades URI for that place:
+
+```
+<origPlace ref="https://pleiades.stoa.org/places/423025">Rome</origPlace>
+```
+
+So, the `<creation>` element for "Flavius Josephus, _Antiquities of the Jews_ 18.55-18.59" (testimonia/10) would look as follows:
+
+```
+<creation>This entry is taken from <title ref="urn:cts:greekLit:tlg0526.tlg001" type="uniform" level="m">Antiquities of the Jews</title> <ref target="#bib10-1">18.55-18.59</ref> written by <persName ref="http://viaf.org/viaf/22143666" role="author">Flavius Josephus</persName> in <origDate period="#nabateanKingdom #earlyRoman" notBefore="0093" notAfter="0094"><date>93 - 94 CE</date></origDate>. This work was likely written in <origPlace ref="https://pleiades.stoa.org/places/423025">Rome</origPlace>.</creation>
+```
+
+### `<langUsage>`
+
+The `<langUsage>` element describes the languages, sublanguages, registers, dialects, etc. represented within a text. For our purpose, this element records the language in which the testimonium was originally composed. The `<langUsage>` element should contain t least one `<language>` element with an `@ident` attribute whose value is either a [two-letter ISO 639-1 or three-letter ISO 639-2 language code](https://www.loc.gov/standards/iso639-2/php/code_list.php). The text node of the `<language>` element should record the English name of the language associated with the ISO 639 language code. For example:
+
+```
+<langUsage>
+    <language ident="grc">Ancient Greek</language>
+</langUsage>
+```
+
+### `<textClass>`
+
+The `<textClass>` element groups information which describes the nature or topic of a text in terms of a standard classification scheme. Testimonia records are first identified here by CTS-URN using the `<classCode>` element of `@scheme="https://distributed-text-services.github.io/specifications/"`. Within the `<classCode>` element, the URN is recorded as an `<idno>` element of `@type="URN"`. The `<idno>` element should also have an `@xml:base` attribute whose value is either an API endpoint or URL base which, when concatenated with the URN, returns the excerpted text that is the testimonium, e.g. "https://scaife-cts.perseus.org/api/cts?request=GetPassage&amp;urn=". Currently, the URN used in the `<textClass>` element is constructed by appending the passage citation of the testimonium to the work-level URN (rather than to the edition or translation level). Note that this practice is subject to change as it does not appear to be supported by all implementations of the DTS API. An example of the `<classCode>` element from "Luke the Evangelist, _Acts_ 10.1":
+
+```
+<classCode scheme="https://distributed-text-services.github.io/specifications/">
+    <idno xml:base="https://scaife-cts.perseus.org/api/cts?request=GetPassage&amp;urn=" type="URN">urn:cts:greekLit:tlg0031.tlg005:10.1</idno>
+</classCode>
+```
+
+Testimonia may be identified by one or more `<catRef`> elements. The `<catRef>` element takes a `@scheme` attribute which points to where the taxonomy in use is defined. The `@target` attribute may then be used to identify a member of that taxonomy which pertains to the testimonia record. 
+
+Currently, testimonia only make use of the named historical periods of the [The New Encyclopedia of Archaeological Excavations in the Holy Land](https://caesarea-maritima.org/bibl/HG492LV3) taxonomy established in the `<classDecl>` element above. A `<catRef>` element refercing one of these periods should have a `@scheme` attribute of "#CM-NEAEH", pointing to this taxonomy's `@xml:id` attribute. The `@target` attribute would then point to the `@xml:id` attribute of one of the members of the CM-NEAEH taxonomy. It is important to note the distinction that is maintained between the use of the CM-NEAEH taxonomy in the `@period` attribute of the `<origDate>` element described above in the `<creation>` element and its use here in the `<catRef>` element. Whereas in the `@period` attribute the referenced taxonomy indicates the named historical period(s) during which the testimonium was composed, the taxonomy in the `@target` attribute of a `<catRef>` element indicates that the referenced named historical period is the topic of the testimonium. So, for example, Josephus' _Antiquities of the Jews_ was composed during the Nabatean Kingdom and Early Roman periods (93-94 CE). However, he often describes events that occurred much earlier than the time of his writing, so a testimonium may have as its topic the Late Hellenistic Period. In such a case, the `<profileDesc>` would be constructed as follows:
+
+```
+<profileDesc>
+    <creation>This entry is taken from <title ref="urn:cts:greekLit:tlg0526.tlg001" type="uniform" level="m">Antiquities of the Jews</title> <ref target="#bib10-1">18.55-18.59</ref> written by <persName ref="http://viaf.org/viaf/22143666" role="author">Flavius Josephus</persName> in <origDate period="#nabateanKingdom #earlyRoman" notBefore="0093" notAfter="0094"><date>93 - 94 CE</date></origDate>. This work was likely written in <origPlace ref="https://pleiades.stoa.org/places/423025">Rome</origPlace>.</creation>
+    <langUsage>
+        <language ident="grc">Ancient Greek</language>
+    </langUsage>
+    <textClass>
+        <classCode scheme="https://distributed-text-services.github.io/specifications/">
+            <idno xml:base="http://data.perseus.org/citations/" type="URN">urn:cts:greekLit:tlg0526.tlg001:18.55-18.59</idno>
+        </classCode>
+        <catRef scheme="#CM-NEAEH" target="#lateHellenistic"/>
+    </textClass>
+</profileDesc>
+```
 
 ## `<revisionDesc>`
 
