@@ -24,7 +24,11 @@
 
 [`<classDecl>`](#classdecl)
 
+[`<profileDesc`](#profileDesc)
+
 [`<revisionDesc>`](#revisiondesc)
+
+[Planned Revisions using `<change type="planned">` (optional)](#planned-revisions-using-change-typeplanned-optional)
 
 [Components of the XML Description of the Testimonium](#components-of-the-xml-escription-of-the-testimonium)
 
@@ -259,6 +263,29 @@ Following the description of the taxonomy, a series of `<category>` elements def
 <category xml:id="hellenistic">
     <catDesc>Hellenistic Period, 331-36 BCE</catDesc>
 </category>
+```
+## `<profileDesc>`
+
+## `<revisionDesc>`
+
+The final part of the TEI header is the `<revisionDesc>` element, which is used to include a detailed log of which changes have been made to this file, when, and by whom.  The `<revisionDesc>` should have a `@status` attribute which indicates the publication stage of the file. Possible values for this attribute include: “draft,” “incomplete,” “published,” and “underReview”.  Each revision is encapsulated in a `<change>` element, ordered from newest to oldest.  The `<change>` element takes attributes `@when` and `@who` which indicate the date of the change and the person who made the change.  The value of `@when` is a date in "yyyy-mm-dd" format, whereas `@who` will have the value of an `@xml:id` attribute from "https://caesarea-maritima.org/documentation/editors.xml" - the list of editors.  An optional `@n` attribute whose value is a version number can indicate that this change advanced the version number (given in the `<editionStmt>` within the `<fileDesc>` element).  The contents of the `<change>` element describe the revision that was made. A fictional `<revisionDesc>` for "Luke the Evangelist, _Acts_ 10.1" (testomonia/67) might look as follows:
+
+```
+<revisionDesc status="draft">
+    <change who="http://syriaca.org/documentation/editors.xml#srophe-util" when="2020-03-30">CHANGED: Update bibl elements with full citation information from Caesarea-Maritma.org entry.</change>
+    <change who="https://caesarea-maritima.org/documentation/editors.xml#wpotter" when="2020-03-09">CREATED: testimonium</change>
+</revisionDesc>
+```
+
+## Planned Revisions using `<change type="planned">` (optional)
+In some cases there is work which is planned but not yet completed. In order to leave a note to future editors that some aspect of the markup has not been completed, but is planned, a `<change>` element is inserted at the beginning of the `<revisionDesc>` in the `<teiHeader>` with `@type="planned"`.  A `@subtype` attribute will be used to provide a machine-extractable identification of this planned revision across multiple records.
+
+For example, a plan to tag references to Caesarea with a `<placeName>` element in a given testimonium record may be encoded as follows:
+
+```
+<change type="planned" subtype="placeNameTags">
+	Tag Caesarea with <gi>placeName</gi> tags in excerpts.
+</change>
 ```
 
 # Components of the XML Description of the Testimonium
