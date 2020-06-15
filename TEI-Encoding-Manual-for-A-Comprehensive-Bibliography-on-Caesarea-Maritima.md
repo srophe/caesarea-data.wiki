@@ -1,17 +1,46 @@
-Books and Book Sections
+# Table of Contents 
 
-I. Introduction/General Documentation
+[Overview](#overview)
 
-What follows is a general overview of the editorial practices employed thus far in the generation of the Caesarea Maritima bibliography. One should note that at this point, only two Zotero record types have been used, Book and Book Section. In the future, as Journal Articles are added to this bibliography, relevant documentation will need to be generated. Currently, this document moves sequentially through the fields in a Book record. Following this discussion, the procedure for generating a Book Section record, particularly the differences between a Book and a Book Section, are discussed.
+[Book Records](#book-records)
 
-II. Title Field
+[Title](#title)
 
-This field contains the main, unabridged title of the record. E.g. Caesarea Papers: Straton’s Tower, Herod’s Harbour, and Roman and Byzantine Caesarea. Including the Papers Given at the Symposium Held at the University of Maryland, the Smithsonian Institution, and the Jewish Community Center of Greater Washington on 25-28 March, 1988.
+[Author, Editor, and Translator](#author-editor-and-translator)
+
+[Series and Series Number](#series-and-series-number)
+
+[Volume Information](#volume-information)
+
+[Edition](#edition)
+
+[Publication Information](#publication-information)
+
+[Place](#place)
+
+[Publisher](#publisher)
+
+[Date](#date)
+
+[ISBN and URL](#isbn-and-url)
+
+[Language](#language)
+
+# Overview
+
+What follows is a general overview of the editorial practices employed thus far in the generation of the Caesarea Maritima bibliography. These practices apply to the encoding of records in [Zotero](https://www.zotero.org/).
+
+# Book Records
+
+Monographic works should be encoded using the Zotero item type, "Book". The following fields should be used to capture bibliographic data about book records. If a Zotero field is not specified below, please leave it blank.
+
+## Title
+
+This field contains the main, unabridged title of the record. E.g. _Caesarea Papers: Straton’s Tower, Herod’s Harbour, and Roman and Byzantine Caesarea. Including the Papers Given at the Symposium Held at the University of Maryland, the Smithsonian Institution, and the Jewish Community Center of Greater Washington on 25-28 March, 1988_.
 
 Note that Zotero should not be relied upon to properly capitalize titles. Rather, each title should be capitalized manually following the Chicago Manual of Style, based on the source language. For instance, many European languages employ sentence-style capitalization, where only the first word in the title is capitalized.
 
-III. Author, Editor, Translator
-
+## Author, Editor, and Translator
 
 Log in this field the names of the individuals responsible for the work being recorded. For edited volumes, do not include the names of individual chapter authors in the Book record. These will be added as authors in the Book Section records for the corresponding chapters.
 
@@ -19,66 +48,66 @@ Note that currently we are not using a standard authority for spelling creators'
 
 If a work has no author, editor, or translator, as may occur in rare cases such as with conference proceedings, leave the creator field(s) blank. However, add a Zotero note to this record indicating the fact that there is no author or editor.
 
-IV. Abstract Field
-
-
-Currently, this field is not used. Please leave empty.
-
-V. Series and Series Number
+## Series and Series Number
 
 These fields record information about the series to which the work belongs, and the place the work occupies in the series' numerical sequence. For instance, "Studies in Christianity and Judaism" number "8".
 
-In some cases a work may belong to multiple series. Since Zotero only offers fields for information on a single series, we have elected to utilize the "Extra" field for encoding information about secondary series. (See section XVI below). In such cases, the encoder must use discretion in deciding which series should be logged as the primary (encoded in the "Series" field) and which should be the secondary (encoded in the "Extra" field).
+In some cases a work may belong to multiple series. Since Zotero only offers fields for information on a single series, we have elected to utilize the [Extra](#extra) field for encoding information about secondary series. In such cases, the encoder must use discretion in deciding which series should be logged as the primary (encoded in the "Series" field) and which should be the secondary (encoded in the "Extra" field).
 
 Note: Do not abbreviate series titles in any way. Instead, include in the field the full, unabridged series title. If necessary for display purposes, Zotero can be tasked to render the series title in an abbreviated form. Conversion the other way is much more difficult.
 
-VI. Volume information (Volume and #of Volumes)
+## Volume Information
 
+Several records exist as a single volume of a multi-volume work. In such cases, the work's volume number should be recorded in the "Volume" field.
 
-Several records exist as a single volume of a multivolume work. In such cases, the work's volume number should be recorded in the "Volume" field.
+If the total number of volumes in the multi-volume work is known, this number may be recorded in the "# of Volumes" field; however, this field may also be left blank.
 
-If the total number of volumes in the multivolume work is known, this number may be recorded in the "# of Volumes" field; however, this field may also be left blank.
+For encoding named volumes in a multi-volume work (e.g. _The Mithraeum at Caesarea Maritima_ which is volume II of _The Joint Expedition to Caesarea Maritima_), see the [Extra field](#extra).
 
-For encoding named volumes in a multivolume work (e.g. The Mithraeum at Caesarea Maritima which is volume II of The Joint Expedition to Caesarea Maritima), see section XVI, "Extra", below.
+## Edition:
 
-VII. Editions:
+This field may be used to indicate if a work is the nth edition, etc. If the work is a reprint, indicate this as "repr." in this field. This field may be left blank if no edition information is given.
 
+## Publication Information
 
-If the work is a reprint, indicate this as "repr." in this field.
+### Place
 
-VIII. Publication information (Place, Publisher, and Date)
+Record information about the place of publication in this field. US states should be abbreviated using the two-letter postal abbreviation system (e.g., Ann Arbor, MI). Refer to the Chicago Manual of Style for determining when a state needs to be included in place of publication references. For multiple publication places but a single publisher, simply record the first place listed either on the title page or in the prose citation.
 
-A. Place: Record information about the place of publication in this field. US states should be abbreviated using the two-letter postal abbreviation system (e.g., Ann Arbor, MI). Refer to the Chicago Manual of Style for determining when a state needs to be included in place of publication references. For multiple publication places but a single publisher, simply record the first place listed either on the title page or in the prose citation.
+### Publisher
 
-- state abbreviations; multiple places; when to use a state (refer to CMOS)
+Record the name of the publisher in this field. As per the Chicago Manual of Style, you may omit words like "press", "publishing house", "inc.", etc. except in two cases:
 
-B. Publisher: Record the name of the publisher in this field. As per the Chicago Manual of Style, you may omit words like "press", "publishing house", "inc.", etc. except in two cases. 1). For academic publishers, e.g. "Oxford University Press", you should retain the word "Press". 2). In cases where the abbreviated form may be confusing, such as "New Press" (in this case, do not abbreviate to "New"). In some cases a source will be 'co-published' by two or more publishers. In such cases, record the publishers in a sequence, separated by a semi-colon, ';'. You will also need to record the places of publication for each of these publishers, being careful to maintain the same sequence.
+1. For academic publishers, e.g. "Oxford University Press", you should retain the word "Press". 
+2. In cases where the abbreviated form may be confusing, such as "New Press" (in this case, do not abbreviate to "New"). 
 
-C. Date: Record the date of publication in this field. Please include only the four-digit year.
+In some cases a source will be 'co-published' by two or more publishers. In such cases, record the publishers in a sequence, separated by a semi-colon, ';'. You will also need to record the places of publication for each of these publishers, being careful to maintain the same sequence.
 
-For reprints of a work, our practice is to include the publication information of the first printing in the dedicated Zotero fields ("Publisher", "Place", and "Date") and to record the publication information for the reprint in the "Extra" field using the controlled vocabulary for reprint publication information outlined below.
+### Date
 
-IX. Number of Pages
+Record the date of publication in this field. Please include only the four-digit year.
 
-Currently this field is not used for Book records. For a similar field, "Pages," in use in Book Section records, see section XVII.D below.
+For reprints of a work, our practice is to include the publication information of the first printing in the dedicated Zotero fields ("Publisher", "Place", and "Date") and to record the publication information for the reprint in the [Extra field](#extra) using the controlled vocabulary for reprint publication information outlined below.
 
-X. ISBN and URL
+## ISBN and URL
 
-Every record needs a stable, unique identifier. The ISBN offers this. Most works will have an ISBN, but if the record does not (e.g., if it was published before ISBNs came into use), leave this field blank.
+Every record needs a stable, unique identifier. The most preferred identifier is the OCLC number which connects this record with the [WorldCat catalog](https://www.worldcat.org/). However, the ISBN offers another identifier that may be recorded when available. Otherwise, this field may be left blank.
 
-URLs are not a preferred identifier unless they are stable URLs. An example of a stable URL would be https://www.jstor.org/stable/10.3366/j.ctt3fgqv5. If using a URL as an identifier, take care to ensure that it is a stable URL (sometimes called a permalink or a persistent link).
+URLs are not a preferred identifier unless they are stable URLs. An example of a stable URL would be https://www.jstor.org/stable/10.3366/j.ctt3fgqv5. If using a URL as an identifier, take care to ensure that it is a stable URL (sometimes called a permalink or a persistent link). 
 
-For the use of DOIs with Books and Book Section records, see section XVI below.
+- PENDING: link to the use of URLs with machine readable editions of a work in the testimonia module
 
-XI. Language
+For the use of DOIs with Books and Book Section records, see the [Extra field](#extra).
+
+## Language
 
 When cataloging the languages used in a specific work, please use the ISO 639 language codes; 2-character where possible (ISO 639-1:), 3-character otherwise (ISO 639-3). Cf. https://www.iso.org/iso-639-language-codes.html. If a record describes a source written in multiple languages or having text from multiple languages, separate these language codes with a comma ','.
 
-XII. Short Title
+## Short Title
 
 A shorthand title can be created for a given record and recorded in this field. As per the Chicago Manual of Style, the short tile should contain key words from the unabridged title. You may omit initial "A" or "The"; word order must not be changed.
 
-If a title is too short for a separate Short Title (usually titles of four words or fewer), use the full title in this field. Do not leave this field empy.
+If a title is too short for a separate Short Title (usually titles of four words or fewer), use the full title in this field or leave this field blank.
 
 XIII. Accessed, Archive, Loc. in Archive
 
