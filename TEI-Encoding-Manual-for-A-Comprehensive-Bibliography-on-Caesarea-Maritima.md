@@ -2,6 +2,8 @@
 
 [Overview](#overview)
 
+[Authorities and Resources](#authorities-and-resources)
+
 [Book Records](#book-records)
 
 [Title](#title)
@@ -26,9 +28,47 @@
 
 [Language](#language)
 
+[Short Title](#short-title)
+
+[Archive](#archive)
+
+[Rights](#rights)
+
+[Extra](#extra)
+
+[Book Section Records](#book-section-records)
+
+[Creating Book Sections from Book Records ](#creating-book-sections-from-book-records )
+
+[Additional Fields Used in Book Section Records](#additional-fields-used-in-book-section-records)
+
+[Title, Book Title, and Short Title](#title-book-title-and-short-title)
+
+[(Section) Author](#section-author)
+
+[Pages](#pages)
+
+[Relate Function](#relate-function)
+
+[Journal Article Records](#journal-article-records)
+
+[Miscellaneous Documentation](#miscellaneous-documentation)
+
+[Controlled Vocabulary for Zotero Tags](#controlled-vocabulary-for-zotero-tags)
+
+[Tags Delineating Sub-Modules](#tags-delineating-sub-modules)
+
+[Editorial Tags](#editorial-tags)
+
 # Overview
 
 What follows is a general overview of the editorial practices employed thus far in the generation of the Caesarea Maritima bibliography. These practices apply to the encoding of records in [Zotero](https://www.zotero.org/).
+
+## Authorities and Resources
+
+- [Zotero Documentation](https://www.zotero.org/support/)
+- [Chicago Manual of Style](https://www.chicagomanualofstyle.org/home.html)
+- [L'Annee philologique database](http://cpps.brepolis.net/aph/search.cfm)
 
 # Book Records
 
@@ -109,89 +149,97 @@ A shorthand title can be created for a given record and recorded in this field. 
 
 If a title is too short for a separate Short Title (usually titles of four words or fewer), use the full title in this field or leave this field blank.
 
-XIII. Accessed, Archive, Loc. in Archive
+## Archive
 
-Currently, these fields are not used with the exception of the following use of "Archive". For machine-readable versions of texts, "Archive" is used to record the full name of the digital repository where the machine-readable text is stored, e.g., "Perseus Digital Library".
+"Archive" is used only in the following case. For machine-readable versions of texts, "Archive" is used to record the full name of the digital repository where the machine-readable text is stored, e.g., "Perseus Digital Library".
 
-XIV. Library Catalog and Call Number
-
-If a record utilizes an OCLC number (on which see XVI below), the Library Catalog field should have the value "Open WorldCat". In such cases the numerical value of the OCLC number (not the full URL) may be entered in the Call Number field. This is not a requirement as the OCLC number should already have been logged in the "Extra" field.
-
-At present, no other library catalog system has been employed.
-
-XV. Rights
-
+## Rights
 
 For machine-readable works, the "Rights" field is used to log any copyright and licensing information, for instance a Creative Commons license. Alternatively, this field can be used to log the status of an electronic work as being in the public domain.
 
-XVI. Extra
+## Extra
 
 Given the constraints of the named fields which Zotero provides, we have elected to record information that does not fall into those fields as key:value pairs in the Extra field. Each key:value pair should be recorded on its own line. The 'key' will be one of the following controlled vocabulary and the 'value' will be a string corresponding to that key. The pair should be separated by a colon and a space, for example: "Abbreviation: Harbour Archaeology I".
 
 List of controlled vocabulary for Extra field and their definitions:
 
-"Series" - The name of an additional series beyond the Zotero series field (See section V. above).
+- "Series": The name of an additional series beyond the Zotero series field (See [Series](#series-and-series-number)).
 
-"seriesNumber" - The number of the additional series beyond Zotero's series number field (See section V. above).
+- "seriesNumber": The number of the additional series beyond Zotero's series number field (See [Series](#series-and-series-number)).
 
-"Aph" - Records the reference number for journal articles as recorded by L'Annee Philologique, which is used as a unique identifier in some cases. These are not directly resolvable, but the online bibliography may be searched by APh reference number. Note that this online bibliography is not open access, but may be provided by one's institution, as is the case for Vanderbilt Libraries.
+- "Aph": Records the reference number for journal articles as recorded by L'Annee Philologique, which is used as a unique identifier in some cases. These are not directly resolvable, but the online bibliography may be searched by APh reference number. Note that this online bibliography is not open access, but may be provided by one's institution.
 
-"OCLC" - Online Computer Library Center ID number resolvable to http://worldcat.org/oclc/### where "###" stands for the OCLC number.
+- "OCLC": Online Computer Library Center ID number resolvable to http://worldcat.org/oclc/\d+ where "\d+" stands for the OCLC number.
 
-"multivolumeTitle" - The general title of a titled multi-volume work whose individual volumes are also titled, e.g. Joint Expedition to Caesarea Maritima volume 5, whose Title field reads The Greek and Latin Inscriptions of Caesarea Maritima. In this case, The Greek and Latin Inscriptions of Caesarea Maritima would appear in Zotero's Title field, and Joint Expedition to Caesarea Maritima would appear in the Extra field as the multivolumeTitle. Note that the volume number of these multi-volume works is recorded in Zotero's volume number field.
+- "multivolumeTitle": The general title of a titled multi-volume work whose individual volumes are also titled, e.g. _Joint Expedition to Caesarea Maritima_, volume 5, whose individual title is _The Greek and Latin Inscriptions of Caesarea Maritima_. In this case, _The Greek and Latin Inscriptions of Caesarea Maritima_ would appear in Zotero's [Title field](#title), and _Joint Expedition to Caesarea Maritima_ would appear in the Extra field as the multivolumeTitle. Note that the volume number of these multi-volume works is recorded in Zotero's [volume number field](#volume-information).
 
-"Abbreviation" - The abbreviation of a book or journal title. Many of these derive from conventional sources, such as L'Annee Philologique or the Society of Biblical Literature, but some are unique to the Caesarea-Maratima database. No distinction is maintained between derived or unique abbreviations.
+- "Abbreviation": The abbreviation of a book or journal title. Many of these derive from conventional sources, such as L'Annee Philologique or the Society of Biblical Literature, but some are unique to the Caesarea-Maratima database. No distinction is maintained between derived or unique abbreviations. NOTE: These abbreviations may be used in the future, but at present these are not displayed in the HTML of the records.
 
-"DOI" - a Document Object Identifier. While Zotero offers this field for journal articles, it does not do so for books or book sections, some of which do have DOIs. In those cases, the "DOI" key is used to capture the item's DOI. For journal articles, however, the DOI is recorded in Zotero's DOI field.
+- "DOI": a Document Object Identifier. While Zotero offers this field for journal articles, it does not do so for books or book sections, some of which do have DOIs. In those cases, the "DOI" key is used to capture the item's DOI. For journal articles, however, the DOI is recorded in Zotero's DOI field.
 
-"partNumber" - Certain book sections (see XVII below) consist of both a volume and a part number. For subsections of these books, this key:value pair identifies which part of the larger book item the subsection belongs to. For example, the article "Working Base" comes from The Harbours of Caesarea Maritima volume 1, part 2. However, the records for The Harbours of Caesarea Maritima have only been divided into "Volume I, parts 1-2" and "Volume II". So, the key:value pair for the article "Working Base" specifies that it comes from part 2 as such, partNumber: 2.
+- "partNumber": Certain book sections (see [Book Section Records](#book-section-records)) consist of both a volume and a part number. For subsections of these books, this key:value pair identifies which part of the larger book item the subsection belongs to. For example, the article "Working Base" comes from _The Harbours of Caesarea Maritima_, volume 1, part 2. However, the publications of _The Harbours of Caesarea Maritima_ have only been divided into "Volume I, parts 1-2" and "Volume II". So, the key:value pair for the article "Working Base" specifies that it comes from part 2, i.e., partNumber: 2.
 
-"CTS-URN" - gives the Canonical Text Services URN (http://www.homermultitext.org/hmt-doc/cite/cts-urn-overview.html) for a machine-readable version of a primary source edition or translation.
+- "CTS-URN": gives the [Canonical Text Services URN](http://www.homermultitext.org/hmt-doc/cite/cts-urn-overview.html) for a machine-readable version of a primary source edition or translation. CTS-URNs should be of the form `urn:cts:{ctsNameSpace}:{textGroup.work.edition|translation}{passageReference}. For bibliographic records, the CTS-URN should be specified to the edition|translation level as the bibliographic record represents a specific edition or translation of a work rather than the abstract concept of a work. So, for example, the CTS-URN for the Benedic Niese's 1885 edition of Josephus' _Antiquitates Judaicae_, encoded by the Perseus Digital Library, is urn:cts:greekLit:tlg0526.tlg001.perseus-grc1. 
 
-"xmlFile" - for machine-readable texts which are not API-servable via URNs, this value records a link to the raw XML of the machine-readable text. e.g., "https://ccel.org/ccel/schaff/npnf203.xml"
-
-
-"reprintPublisher" - records the name of the publisher responsible for reprinting the record. In the case of reprints, we record the original printing information in the dedicated Zotero fields and the reprint information in the extra field.
-
-"reprintPlace" - records the place of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in the dedicated Zotero fields and the reprint information in the extra field.
-
-"reprintDate" - records the date of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in the dedicated Zotero fields and the reprint information in the extra field.
-
-XVII. Additional Fields Used in Book Sections and other differences in usage
-
-A. Creating Book Sections from Book Records: In most cases it is easiest to generate records for the chapters and subsections of a Book using Zotero's "Duplicate Item" function. Once a Book record has been duplicated, change its "item type" to Book Section. Once you have changed the item type, edit the record according to the following guidelines for Book Section records.
-
-B. Title, Book Title, and Short Title: The Title field records the title of the book section while the Book Title field records the title of the book in which the section appears. For example, you would record the title of the essay "Countermarked Byzantine Folles and the Identification of a New Imperial Family Member" in the Title field, and the volume it appears in, Caesarea Papers 2: Herod's Temple, the Provincial Governor's Praetorium and Granaries, the Later Harbor, a Gold Coin Hoard, and Other Studies, you would record in the Book Title field. The Short Title field records an abbreviation of the Title field - not the Book Title field. So, in this example, the Short Title field would be Countermarked Byzantine Folles.
-
-C. (Section) Author: If the Book Section record is generated by duplication from the Book record, as noted above (XVII.A), the editors information will be preserved. However, you will need to record the author of the book section in an additional Author field.
-
-D. Pages: This field records the page range which the book section occupies. Please record the entire range, that is, do not use inclusive numbers. For example, for a record running from pages 123 to 137, record "123-137" rather than "123-37". Inclusive numbers can easily be generated at a later point if desired, but it is more difficult to convert inclusive numbers to the full range.
-
-E. Relate Function: Once all sections of a book have been encoded, Zotero's "relate" functionality may be used to link the parts of the book to each other and to the book as a whole. This can be done manually using the record's "Relate" tab. However, a component of the Zutilo plugin offers the ability to select a set of items and interrelate all of them with one click. Download and installation instructions may be found here: https://github.com/willsALMANJ/Zutilo. Once Zutilo is installed as a plugin, go to Tools > Zutilo Preferences. In the dialogue box, make sure "Relate Items" is set either to "Zutilo Context Menu" or to "Zotero Context Menu". Now you may select the book and its book sections, right-click (ctrl-click on Mac) and click "Relate selected items".
-
-XVIII. Miscellaneous Documentation
-
-The following section captures various editorial practices not described above.
-
-First, Zotero's tagging system has been employed to assist in the production and editorial process of records by marking records which have issues or need attention. The following list of tags have been used to alert project members to records which need further review.
-
-Controlled vocabulary for Tags:
-
-- !INCOMPLETE = Zotero record is incomplete in some way. The Note attached to the record will provide clarification as to what specific data is missing.
-
-- !CHECK = Zotero record may have been corrupted or may be incorrect in some way. The record's accuracy needs to be verified. More information on what specific aspects need verification may be found in the Note attached to the record.
+- "xmlFile": for machine-readable texts which are not API-servable via URNs, this value records a link to the raw XML of the machine-readable text, if available. e.g., "https://ccel.org/ccel/schaff/npnf203.xml".
 
 
+- "reprintPublisher": records the name of the publisher responsible for reprinting the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
 
+- "reprintPlace": records the place of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
 
-Links to Authorities and Resources
+"reprintDate" - records the date of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
 
-- https://www.zotero.org/support/
+# Book Section Records
 
+## Creating Book Sections from Book Records 
 
-- https://www.chicagomanualofstyle.org/home.html
+In most cases it is easiest to generate records for the chapters and subsections of a Book using Zotero's "Duplicate Item" function. Once a Book record has been duplicated, change its "item type" to Book Section. Once you have changed the item type, edit the record according to the following guidelines for Book Section records. Alternatively, the [Zutilo plugin](https://github.com/willsALMANJ/Zutilo/releases/tag/v3.4.0) offers a function that automatically creates a  Book Section record from a selected Book record.  
 
+## Additional Fields Used in Book Section Records
 
-- http://cpps.brepolis.net/aph/search.cfm (L'Annee philologique database)
+### Title, Book Title, and Short Title 
+
+The Title field records the title of the book section while the Book Title field records the title of the book in which the section appears. For example, you would record the title of the essay "Countermarked Byzantine Folles and the Identification of a New Imperial Family Member" in the Title field. The volume it appears in, _Caesarea Papers 2: Herod's Temple, the Provincial Governor's Praetorium and Granaries, the Later Harbor, a Gold Coin Hoard, and Other Studies_, would be recorded in the Book Title field. The Short Title field records an abbreviation of the Title field - not the Book Title field. So, in this example, the Short Title field would be "Countermarked Byzantine Folles".
+
+### (Section) Author
+
+If the Book Section record is generated by duplication from the Book record, as noted above, the editors information will be preserved. However, you will need to record the author of the book section in an additional Author field.
+
+### Pages
+
+This field records the page range which the book section occupies. Please record the entire range, that is, do not use inclusive numbers. For example, for a record running from pages 123 to 137, record "123-137" rather than "123-37". Inclusive numbers can easily be generated at a later point if desired, but it is more difficult to convert inclusive numbers to the full range.
+
+### Relate Function
+
+If you are using the [Zutilo plugin](https://github.com/willsALMANJ/Zutilo/releases/tag/v3.4.0) to generate Book Section records, these sections will automatically be related to the monograph record and any other related book sections at the time of creation.
+
+Alternatively, once all sections of a book have been encoded, Zotero's "relate" functionality may be used to link the parts of the book to each other and to the book as a whole. This can be done manually using the record's "Relate" tab. However, a component of the [Zutilo plugin](https://github.com/willsALMANJ/Zutilo/releases/tag/v3.4.0) offers the ability to select a set of items and interrelate all of them with one click. Download and installation instructions may be found [here](https://github.com/willsALMANJ/Zutilo). Once Zutilo is installed as a plugin, go to Tools > Zutilo Preferences. In the dialogue box, make sure "Relate Items" is set either to "Zutilo Context Menu" or to "Zotero Context Menu". Now you may select the book and its book sections, right-click (ctrl-click on Mac) and click "Relate selected items".
+
+# Journal Article Records
+
+PENDING.
+
+# Miscellaneous Documentation
+
+The following sections capture various editorial practices not described above.
+
+## Controlled Vocabulary for Zotero Tags:
+
+Zotero's tagging system has been employed, at present, in two situations. First, tags have been used to assist in the delineation of bibliographic records for _A Comprehensive Bibliography of Caesarea Maritima_ and for the _Textual Evidence for Caesarea Maritima_. Second, certain tags assist in the production and editorial process of records by marking records which have issues or need attention.
+
+## Tags Delineating Sub-Modules
+
+- `Testimonia-Works-Cited`: Indicates that this bibliography record describes an edition or translation of, or is in some other way relevant to, one or more testimonia records in the _Textual Evidence for Caesarea Maritima_ module.
+- `Comprehensive-Bibliography`: Indicates that this bibliography record describes a secondary source of scholarly relevance to the study of Caesarea Maritima and thus is a part of _A Comprehensive Bibliography of Caesarea Maritima_.
+
+Note that bibliographic records must be tagged with one of these values, but may be tagged with both as a given record could be relevant both to the testimonia and bibliographic modules.
+
+## Editorial Tags
+
+- `!INCOMPLETE`: Indicates that this Zotero record is incomplete in some way. The Note attached to the record, which should begin with the string "!INCOMPLETE: ", should provide clarification as to what specific data is missing.
+- `!CHECK`: Indicates that this Zotero record may have been corrupted or may be incorrect in some way. The record's accuracy needs to be verified. More information on what specific aspects need verification may be found in the Note attached to the record, which should begin with the string "!CHECK".
+- `!NoIdentifier`: Indicates that this Zotero record is otherwise complete but is missing a stable identifier. This is likely the case for journal articles which did not have a corresponding OCLC number.
+- `PrintEditionNoMachine-Readable`: Indicates that this Zotero record describes an edition or translation of a text found in the testimonia module for which a corresponding machine-readable/electronic version has not been identified or catalogued. 
 
 
