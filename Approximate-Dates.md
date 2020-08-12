@@ -1,6 +1,3 @@
-Approximate Dates
-=================
-
 Sources cited in the Caesarea-Maritima.org databases frequently give approximate or estimated dates in a variety of prose formats. In order to enable these approximate dates to be processed as machine-readable data, contributors should translate approximate prose dates into ranges with numeric values which reflect the level of precision in the source document.
 
 In general the following prose conventions will be encoded into numeric values according to the following guidelines:
