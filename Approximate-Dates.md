@@ -55,7 +55,7 @@ In general, approximate dates will be encoded into TEI using the @not-before and
 |end of the 14th century|1375|1410||
 |between 327-335|0327|0335|Use dates specified.|
 |826?|0811|0841|15 year margin on either side.|
-|before 359|(blank)|0359|*Terminus ante quem.*No way to know how long before.|
+|before 359|(blank)|0359|*Terminus ante quem.* No way to know how long before.|
 |shortly before 1252|1237|1252|15 year margin.|
 |after 829|0829|(blank)|*Terminus post quem.* No way to know how long after. Contributors may, however, add a Not-After end date here by means of inference. For example if a source is reporting on events which have come to conclusion before the publication of the source, the Not-After date may be inferred to be at least the publication date of the source.|
 |shortly after 1587|1587|1602|15 year margin|
