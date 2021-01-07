@@ -292,8 +292,13 @@ Using the canonical reference system established for the work, the excerpt which
 If known, the author of the work from which the testimonium is excerpted should be identified by a `<persName>` element with `@role="author"` and a `@ref` attribute pointing to the VIAF URI for that person. For example:
 
 ```
-<persName ref="http://viaf.org/viaf/22143666" role="author">Flavius Josephus</persName>
+<persName ref="http://viaf.org/viaf/22143666" role="author"><name>Flavius</name> <name sort="1">Josephus</name></persName>
 ```
+
+Notes: Following the practice of the [EpiDoc Guidelines](https://epidoc.stoa.org/gl/latest/idx-persnames.html), our schema uses only TEI:name as a child of TEI:persName since the child elements in the TEI (e.g. TEI:forname) are not well suited for Greek or Latin nomenclatures. To facilitate alphabetical sorting and faceting by name, the [@sort](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.personal.html) attribute is used with a value of "1" to indicate the name for sorting purposes.
+
+https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.personal.html
+
 If the author is unknown, simply omit the `<persName>` element and indicate in the prose that the testimonium was written by "an unknown author".
 
 The date of origin should be identified as precisely as possible. The date should be tagged as `<origDate>` with a nested `<date>` element. A human-readable date or date range should be given in the text node of the `<date>` element, e.g. "93-94 CE". The `<origDate>` element should contain at least one of the following attributes or attribute pairs, with dates specified according to the [ISO 8601 standard](https://www.iso.org/iso-8601-date-and-time-format.html): `@when`, `@notBefore` and `@notAfter`, `@from` and `@to`. Dates and date ranges should adhere to the guidelines adopted from [Syriaca.org](http://syriaca.org/documentation/dates.html). Additionally, the `<origDate>` element should use a `@period` attribute to identify the named historical period, or periods, during which the work was composed. The value of the `@period` attribute should point to the `@xml:id` values in [The New Encyclopedia of Archaeological Excavations in the Holy Land](https://caesarea-maritima.org/bibl/HG492LV3) taxonomy established in the `<classDecl>` element above. If the specified date range of a given record falls within or across multiple named historical periods, the `@period` attribute may contain multiple, white-space-separated pointers. For example:
