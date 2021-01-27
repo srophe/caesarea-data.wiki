@@ -84,6 +84,8 @@ Note that Zotero should not be relied upon to properly capitalize titles. Rather
 
 Log in this field the names of the individuals responsible for the work being recorded. For edited volumes, do not include the names of individual chapter authors in the Book record. These will be added as authors in the Book Section records for the corresponding chapters.
 
+If a single individual was responsible for the work both as an editor and a translator, two creator fields must be used, one identifying the individual as editor and another identifying the individual as translator.
+
 Note that currently we are not using a standard authority for spelling creators' names. This may be rectified later, but for the present use the spelling provided by the prose citation.
 
 If a work has no author, editor, or translator, as may occur in rare cases such as with conference proceedings, leave the creator field(s) blank. However, add a Zotero note to this record indicating the fact that there is no author or editor.
