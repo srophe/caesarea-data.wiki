@@ -411,3 +411,6 @@ Brief quotations from editions, and where possible translations, of the Work.
 Bibliographic citations sourcing the quotations from editions and translations, as well as any other assertions made about the testimonium. These citations should refer to the Caesarea-Maritima.org Bibliography Module.
 
 The CTS URNs identifying the source of the quotations from editions and translations of the Work will have been included in the corresponding record in the bibliography module. Those URNs, however, will only specify to the ‘work id’ level - that is, identifying the text group, work, and edition/translation/exemplar. As such, each bibliographic reference on a testimonium record needs to point to the bibliographic record via Caesarea-Maritima.org Bibliograhy URI (in an empty tei:ptr[@ref=”$biblUri”], and also needs to specify a passage reference as a tei:citedRange[@unit=”CTS-passage”].
+
+# Geographic Designations.
+For testimonia with a vague association with Palestine, we have used the Pleiades designation "Palestine (region)" instead of estimating the equivalency with the Late Roman Palestines.
