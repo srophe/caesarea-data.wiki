@@ -416,4 +416,4 @@ The CTS URNs identifying the source of the quotations from editions and translat
 For testimonia with a vague association with Palestine, we have used the Pleiades designation "Palestine (region)" instead of estimating the equivalency with the Late Roman Palestines.
 
 # Note on Language Codes
-Because there is no ISO code for Old Norman, the code for Old French (fro) has been interpreted to include Old Norman.
+Because there is no ISO code for Old Norman, Norman French, or Anglo-Norman, the code for Old French (fro) has been interpreted to include those languages.
