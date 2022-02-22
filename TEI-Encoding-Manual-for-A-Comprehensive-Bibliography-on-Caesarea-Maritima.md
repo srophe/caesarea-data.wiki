@@ -129,6 +129,8 @@ In some cases a source will be 'co-published' by two or more publishers. In such
 
 Record the date of publication in this field. Please include only the four-digit year.
 
+### Reprints
+
 For reprints of a work, our practice is to include the publication information of the first printing in the dedicated Zotero fields ("Publisher", "Place", and "Date") and to record the publication information for the reprint in the [Extra field](#extra) using the controlled vocabulary for reprint publication information outlined below.
 
 ## ISBN and URL
@@ -190,7 +192,7 @@ List of controlled vocabulary for Extra field and their definitions:
 
 - "reprintPlace": records the place of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
 
-"reprintDate" - records the date of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
+- "reprintDate" - records the date of publication for the reprinted version of the record. In the case of reprints, we record the original printing information in [the dedicated Zotero fields](#publication-information) and the reprint information in the extra field.
 
 # Book Section Records
 
