@@ -143,6 +143,19 @@ Both the editors and other parties who are responsible for the creation of this 
 </titleStmt>
 ```
 
+#### Controlled Vocabulary for `<respStmt>`s
+
+While not exhaustive, the following is a list of the most common responsibility statements made in the Testimonia database, along with descriptions.
+
+- "Testimonium identified by" refers to the person who determined that a particular passage in a pre-modern work was in fact a testimonium for Caesarea, and so minted a URI for that testimonium. This person would also be included in the list of entry contributors via an `editor[@role="creator"]` element.
+- "Testimonium transcribed by" refers to the person who converted the text of a testimonium into electronic form. This transcription might involve actively inputting the text from a printed edition, or the proofreading of text copied from an available electronic source. This person would also be included in the list of entry contributors via an `editor[@role="creator"]` element.
+- "Testimonium translated by" refers to a project member who translated the text of a testimonium from its original language. Note that this only includes translations by project members, as the use of translations from published sources are credited separately. For a discussion of project members' work in relation to printed translations, see https://github.com/srophe/caesarea-data/wiki/Prolegomena-to-Caesarea-Maritima:-A-Collection-of-Testimonia. This person would also be included in the list of entry contributors via an `editor[@role="creator"]` element.
+- "TEI record created by" refers to the person responsible for inputting the testimonium and its related information into a TEI XML record. This person would **not** be included in the list of entry contributors. They would, however, be listed in the record's change log in the `//revisionDesc/change/@who` as the individual responsible for creating the XML file.
+- "Testimonium edited by" refers to the person who made revisions to a testimonium record subsequent to its publication. In some cases this editing may merit being included in the list of entry contributors via an `editor[@role="creator"]` element, but not always. They would, however, be listed in the record's change log in the `//revisionDesc/change/@who` as responsible for editing the XML file.
+- "Editorial review by" refers to a person, usually an Area Editor, who has not actively edited the file but attests to the accuracy of the record based on their subject expertise. This person would **not** be included in the list of entry contributors as they should be elsewhere credited in their role as Area Editor.
+- "Research assistance by" provides a catch-all for contributions, usually from undergraduate and graduate Research Assistants, which enhanced the quality of the testimonium record, and for which we want to credit them, but did not rise to the level of contributions identified in the preceding items in this list. An example might be providing the Pleiades URI for the places of composition for a subset of testimonium records.
+
+
 ### `<editionStmt>`
 
 The `<editionStmt>` allows the specification of an edition or version number.  When a TEI file is first published online, that edition should be "1.0".  Subsequent revisions may bump the revision number, either by a whole new version (i.e. to "2.0") or by a minor version (i.e. to "1.1").  This is encoded as follows:
